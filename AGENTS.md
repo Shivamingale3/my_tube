@@ -21,7 +21,16 @@ Amlogic chip. The owner tests over wireless adb.
 - **Ask before building.** The owner wants questions first, then the work. List doubts as
   numbered questions with lettered options in plain text (no multiple-choice widgets), wait for
   answers like `1. a 2. c`, then build. Don't fill gaps with assumptions.
-- **One step at a time.** One focused change per branch and pull request; never push to `main`.
+- **Keep `decisions.md` (repo root) so any session can resume anywhere.**
+  - **Start of every session:** `git pull` on the current branch, `git fetch --all`, check open PRs
+    (`gh pr list`), then read `decisions.md` before doing anything else.
+  - **After every turn that decides or builds something:** add a dated entry with the request, the
+    questions and answers (e.g. `1. a 2. c`), what was built (branch, PR), and what's still open.
+    Skip turns that only chat.
+  - Commit only `decisions.md` and push it **straight to `main`**. This is the one exception to
+    "never push to `main`". Pull first so concurrent sessions don't clash.
+- **One step at a time.** One focused change per branch and pull request; never push to `main`
+  (except `decisions.md`, above).
   A merged PR's branch is finished: start follow-up work from the latest `main`. If a new change
   depends on an unmerged PR, branch from that PR and say "merge #N first" in the description.
 - **Every merge to `main` is a release.** CI builds the APK and publishes release `build-<run
