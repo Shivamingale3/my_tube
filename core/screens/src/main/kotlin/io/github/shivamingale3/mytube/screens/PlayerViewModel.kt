@@ -1,11 +1,13 @@
 package io.github.shivamingale3.mytube.screens
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
+import androidx.media3.datasource.HttpDataSource
 import io.github.shivamingale3.mytube.model.PlaybackInfo
 import io.github.shivamingale3.mytube.model.SponsorSegment
 import io.github.shivamingale3.mytube.model.Video
@@ -107,6 +109,9 @@ class PlayerViewModel(
         override fun onIsPlayingChanged(isPlaying: Boolean) = refresh()
         override fun onTracksChanged(tracks: Tracks) = refresh()
         override fun onPlayerError(error: PlaybackException) {
+            // Media3 doesn't say which URL failed; host and client (c=) tell a 403's cause.
+            val uri = (error.cause as? HttpDataSource.HttpDataSourceException)?.dataSpec?.uri
+            Log.e("MyTube", "Playback error ${error.errorCodeName} host=${uri?.host} client=${uri?.getQueryParameter("c")}", error)
             _state.update { it.copy(phase = PlayerUiState.Phase.Failed, error = "${error.errorCodeName}: ${error.cause?.message ?: error.message}") }
         }
     }

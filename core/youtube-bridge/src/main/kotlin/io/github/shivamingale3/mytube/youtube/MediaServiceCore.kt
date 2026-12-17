@@ -19,5 +19,5 @@ internal object MediaServiceCore {
  * background, as SmartTube does behind its splash screen, so the first video starts sooner.
  */
 fun warmUpYouTube(context: Context) {
-    MediaServiceCore.services(context).refreshCacheIfNeeded()
+    MediaServiceCore.services(context).warmUpCacheIfNeeded()
 }

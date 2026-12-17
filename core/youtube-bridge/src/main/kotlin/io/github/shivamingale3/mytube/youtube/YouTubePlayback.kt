@@ -71,7 +71,8 @@ class YouTubePlayback(context: Context) {
         // MediaServiceCore knows about ten YouTube clients; a few tries usually reach one with DASH.
         const val MAX_CLIENT_TRIES = 6
         const val CLIENT_SEARCH_BACKOFF_MS = 30 * 60_000L
-        const val KEY_CLIENT = "client"
+        // Renamed so the client saved by the old MediaServiceCore (no PO tokens, 403s) is searched again.
+        const val KEY_CLIENT = "client_v2"
     }
 
     /**

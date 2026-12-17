@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.shivamingale3.mytube"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "1.4.1"
+        versionCode = 18
+        versionName = "1.4.2"
         missingDimensionStrategy("default", "ststable")
         // CI's run number, which is also the release tag (build-<n>); lets the app spot newer releases.
         buildConfigField("int", "BUILD_NUMBER", (System.getenv("GITHUB_RUN_NUMBER") ?: "0"))
