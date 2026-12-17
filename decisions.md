@@ -21,3 +21,9 @@ Log of what was asked, decided and built, newest last. See AGENTS.md → "Keep `
   `decisions.md` straight to `main`) 4. b (pull, fetch all, check open PRs, read the log) 5. a (own PR).
 - **Built:** branch `docs/decisions-log` with the rule in AGENTS.md and this file.
 - **Open:** every direct push to `main` triggers a CI release build (`build.yml` has no path filter).
+
+## 2026-12-17 — #21 and #22 merged
+
+- **Done:** both merged; CI released `build-47` with the 403 fix (1.4.2). The #22 merge started
+  another build; that's the first release triggered by this log.
+- **Open:** install build-47 on the TV and test several videos (long ones and live too) for 403s.
